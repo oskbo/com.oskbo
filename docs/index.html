@@ -41,7 +41,7 @@
               <span><strong>Plattform:</strong> Android 8.0+</span>
               <span><strong>Status:</strong> Google Play (Beta)</span>
             </div>
-            <div class="actions">
+            <div class="actions" id="familjeharpan-actions">
               <a class="btn btn-primary" href="./apps/familjeharpan/">Läs mer &amp; Skärmbilder</a>
               <a class="btn btn-outline" href="./privacy/familjeharpan.html">Integritetspolicy</a>
               <a class="btn btn-outline" href="./support/">Support &amp; Hjälp</a>
@@ -68,7 +68,7 @@
               <span><strong>Plattform:</strong> Android 9.0+</span>
               <span><strong>Status:</strong> Google Play (Internal)</span>
             </div>
-            <div class="actions">
+            <div class="actions" id="westwake-actions">
               <a class="btn btn-primary" href="./privacy/westwake.html">Integritetspolicy</a>
               <a class="btn btn-outline" href="./support/">Support &amp; Hjälp</a>
             </div>
@@ -93,34 +93,49 @@
   </div>
 
   <script>
-    function bindReleaseCard(url, elementId) {
+    function bindReleaseCard(url, elementId, actionsId) {
       fetch(url, { cache: 'no-store' })
         .then(function (res) { return res.ok ? res.json() : null; })
         .then(function (data) {
           if (!data) return;
           var el = document.getElementById(elementId);
-          if (!el) return;
-          el.textContent = '';
-          var items = [
-            ['Version: ', 'v' + data.versionName + ' (bygge ' + data.versionCode + ')'],
-            ['Uppdaterad: ', data.releasedAt],
-            ['Plattform: ', data.minAndroid],
-            ['Status: ', data.channel]
-          ];
-          items.forEach(function (pair) {
-            var span = document.createElement('span');
-            var strong = document.createElement('strong');
-            strong.textContent = pair[0];
-            span.appendChild(strong);
-            span.appendChild(document.createTextNode(pair[1]));
-            el.appendChild(span);
-          });
+          if (el) {
+            el.textContent = '';
+            var items = [
+              ['Version: ', 'v' + data.versionName + ' (bygge ' + data.versionCode + ')'],
+              ['Uppdaterad: ', data.releasedAt],
+              ['Plattform: ', data.minAndroid],
+              ['Status: ', data.channel]
+            ];
+            items.forEach(function (pair) {
+              var span = document.createElement('span');
+              var strong = document.createElement('strong');
+              strong.textContent = pair[0];
+              span.appendChild(strong);
+              span.appendChild(document.createTextNode(pair[1]));
+              el.appendChild(span);
+            });
+          }
+          if (data.betaInviteUrl && actionsId) {
+            var actions = document.getElementById(actionsId);
+            var btnId = actionsId + '-invite';
+            if (actions && !document.getElementById(btnId)) {
+              var invite = document.createElement('a');
+              invite.id = btnId;
+              invite.className = 'btn btn-primary';
+              invite.href = data.betaInviteUrl;
+              invite.target = '_blank';
+              invite.rel = 'noopener';
+              invite.textContent = 'Gå med i betatest (Google Play)';
+              actions.insertBefore(invite, actions.firstChild);
+            }
+          }
         })
         .catch(function () {});
     }
 
-    bindReleaseCard('./releases/familjeharpan.json', 'familjeharpan-version');
-    bindReleaseCard('./releases/westwake.json', 'westwake-version');
+    bindReleaseCard('./releases/familjeharpan.json', 'familjeharpan-version', 'familjeharpan-actions');
+    bindReleaseCard('./releases/westwake.json', 'westwake-version', 'westwake-actions');
   </script>
 </body>
 </html>

@@ -39,7 +39,7 @@
               <span><strong>Plattform:</strong> Android 8.0+</span>
               <span><strong>Status:</strong> Google Play (Beta)</span>
             </div>
-            <div class="actions">
+            <div class="actions" id="familjeharpan-actions">
               <a class="btn btn-primary" href="../../privacy/familjeharpan.html">Integritetspolicy</a>
               <a class="btn btn-outline" href="../../support/">Support &amp; Hjälp</a>
               <a class="btn btn-outline" href="./store-listing.json">Store Metadata (JSON)</a>
@@ -118,6 +118,19 @@
           span.appendChild(document.createTextNode(pair[1]));
           el.appendChild(span);
         });
+        if (data.betaInviteUrl) {
+          var actions = document.getElementById('familjeharpan-actions');
+          if (actions && !document.getElementById('beta-invite-btn')) {
+            var invite = document.createElement('a');
+            invite.id = 'beta-invite-btn';
+            invite.className = 'btn btn-primary';
+            invite.href = data.betaInviteUrl;
+            invite.target = '_blank';
+            invite.rel = 'noopener';
+            invite.textContent = 'Gå med i betatest (Google Play)';
+            actions.insertBefore(invite, actions.firstChild);
+          }
+        }
       })
       .catch(function () {});
   </script>

@@ -19,11 +19,59 @@
       </nav>
       <div class="hero">
         <h1>Support &amp; Kontakt</h1>
-        <p>Behöver du hjälp med Familjeharpan eller någon annan app under oskbo.com?</p>
+        <p>Behöver du hjälp med Familjeharpan eller vill skicka feedback? Skicka ett privat meddelande nedan.</p>
       </div>
     </header>
 
     <main>
+      <section class="card">
+        <h2>Skicka ett privat meddelande</h2>
+        <p>
+          Fyll i formuläret nedan för att kontakta utvecklaren direkt. Varken ditt meddelande eller din e-postadress visas publikt.
+        </p>
+
+        <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="c3bf8950-3b8e-4254-a38a-0fbd47eb35fc">
+          <input type="hidden" name="subject" value="Nytt meddelande från oskbo.com Support">
+          <input type="hidden" name="from_name" value="Oskbo Apps Support">
+          <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+
+          <div class="form-field">
+            <label for="app">App</label>
+            <select id="app" name="app">
+              <option value="Familjeharpan" selected>Familjeharpan</option>
+              <option value="WestWake">WestWake</option>
+              <option value="Allmänt / Annan app">Allmänt / Annan app</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="name">Ditt namn</label>
+            <input id="name" name="name" type="text" required placeholder="Förnamn (t.ex. Anna)">
+          </div>
+
+          <div class="form-field">
+            <label for="email">Din e-postadress (valfri – om du vill ha svar)</label>
+            <input id="email" name="email" type="email" placeholder="namn@exempel.se">
+          </div>
+
+          <div class="form-field">
+            <label for="message">Meddelande</label>
+            <textarea id="message" name="message" required placeholder="Beskriv din fråga, idé eller feedback…"></textarea>
+          </div>
+
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+          <div>
+            <button id="submit-btn" type="submit" class="btn btn-primary">Skicka meddelande</button>
+          </div>
+
+          <p class="privacy-note">
+            Ditt meddelande och eventuell e-postadress skickas privat till utvecklaren och publiceras aldrig.
+          </p>
+        </form>
+      </section>
+
       <section class="card">
         <h2>Vanliga frågor – Familjeharpan</h2>
         <h3>Hur kopplar jag familjens fotoalbum?</h3>
@@ -34,19 +82,63 @@
         <p>
           Kopiera kalenderns <em>”Hemlig adress i iCal-format”</em> (<code>.ics</code>) från Google Kalender på webben och klistra in den under <strong>Google Familjekalender</strong> i Inställningar.
         </p>
-        <h3>Rapportera fel eller ge förslag</h3>
-        <p>
-          Har du frågor eller vill rapportera ett problem kan du skicka ett ärende nedan:
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/oskbo/com.oskbo/issues">Kontakta support</a>
-        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a href="../">← Tillbaka till Oskbo Apps</a>
+      <a href="../">← Tillbaka till Oskbo Apps</a> · <a href="../privacy/">Integritetspolicy</a>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      var statusEl = document.getElementById('form-status');
+      var submitBtn = document.getElementById('submit-btn');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Skickar…';
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+
+        var formData = new FormData(form);
+        var payload = {};
+        formData.forEach(function (value, key) {
+          if (key === 'email' && !String(value).trim()) return;
+          payload[key] = value;
+        });
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (json) {
+            if (json && json.success) {
+              statusEl.className = 'form-status success';
+              statusEl.textContent = '✓ Tack! Ditt meddelande har skickats privat till utvecklaren.';
+              form.reset();
+            } else {
+              statusEl.className = 'form-status error';
+              statusEl.textContent = 'Kunde inte skicka meddelandet just nu. Försök igen om en stund.';
+            }
+          })
+          .catch(function () {
+            statusEl.className = 'form-status error';
+            statusEl.textContent = 'Nätverksfel. Kontrollera internetanslutningen och försök igen.';
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Skicka meddelande';
+          });
+      });
+    })();
+  </script>
 </body>
 </html>

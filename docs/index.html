@@ -35,6 +35,12 @@
               Kungen (FreeCell), Dagens Ord, Sudoku och Kustharpan – plus egna familjefoton på korten
               och i bakgrundsbildspelet.
             </p>
+            <div class="version-bar" id="familjeharpan-version">
+              <span><strong>Version:</strong> v1.0.63 (bygge 63)</span>
+              <span><strong>Uppdaterad:</strong> 2026-12-19</span>
+              <span><strong>Plattform:</strong> Android 8.0+</span>
+              <span><strong>Status:</strong> Google Play (Beta)</span>
+            </div>
             <div class="actions">
               <a class="btn btn-primary" href="./privacy/familjeharpan.html">Integritetspolicy</a>
               <a class="btn btn-outline" href="./support/">Support &amp; Hjälp</a>
@@ -59,5 +65,31 @@
       © 2026 Oskbo · <a href="./privacy/">Privacy</a> · <a href="./legal/">Legal</a> · <a href="./support/">Support</a>
     </footer>
   </div>
+
+  <script>
+    fetch('./releases/familjeharpan.json', { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var el = document.getElementById('familjeharpan-version');
+        if (!el) return;
+        el.textContent = '';
+        var items = [
+          ['Version: ', 'v' + data.versionName + ' (bygge ' + data.versionCode + ')'],
+          ['Uppdaterad: ', data.releasedAt],
+          ['Plattform: ', data.minAndroid],
+          ['Status: ', data.channel]
+        ];
+        items.forEach(function (pair) {
+          var span = document.createElement('span');
+          var strong = document.createElement('strong');
+          strong.textContent = pair[0];
+          span.appendChild(strong);
+          span.appendChild(document.createTextNode(pair[1]));
+          el.appendChild(span);
+        });
+      })
+      .catch(function () {});
+  </script>
 </body>
 </html>

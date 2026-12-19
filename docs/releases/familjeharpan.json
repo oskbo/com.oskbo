@@ -1,0 +1,9 @@
+{
+  "app": "Familjeharpan",
+  "packageId": "familjeharpan.oskbo.com",
+  "versionName": "1.0.63",
+  "versionCode": 63,
+  "releasedAt": "2026-12-19",
+  "channel": "Google Play (Beta)",
+  "minAndroid": "Android 8.0+"
+}

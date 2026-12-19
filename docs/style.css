@@ -185,6 +185,24 @@ header.site-header {
   margin-bottom: 14px;
 }
 
+.version-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.version-bar strong {
+  color: var(--text-primary);
+}
+
 footer.site-footer {
   text-align: center;
   color: var(--text-secondary);

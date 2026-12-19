@@ -1,0 +1,41 @@
+{
+  "appName": "Familjeharpan",
+  "packageId": "familjeharpan.oskbo.com",
+  "category": "Games / Card",
+  "pricing": "Free (0 kr, no ads, no in-app purchases)",
+  "defaultLanguage": "sv-SE",
+  "urls": {
+    "website": "https://oskbo.github.io/com.oskbo/apps/familjeharpan/",
+    "privacyPolicy": "https://oskbo.github.io/com.oskbo/privacy/familjeharpan.html",
+    "support": "https://oskbo.github.io/com.oskbo/support/",
+    "terms": "https://oskbo.github.io/com.oskbo/legal/terms.html",
+    "legal": "https://oskbo.github.io/com.oskbo/legal/"
+  },
+  "descriptions": {
+    "sv": {
+      "short": "Reklamfri patiens, Dagens Ord och Sudoku – med egna familjefoton på korten.",
+      "full": "Familjeharpan är en lugn, tydlig och helt reklamfri spelapp skapad för att vara enkel att använda för både seniorer och hela familjen.\n\nSPEL SOM INGÅR\n• Harpan (Klondike) – Klassisk patiens med 1 eller 3 kort, tydliga svenska kortbeteckningar (Kn, D, K, E), obegränsad ångra-funktion och automatisk slutförning.\n• Spindelharpan – Välj mellan 1, 2 eller 4 färger.\n• Kungen (FreeCell) – Strategisk patiens med 4 fria rutor.\n• Dagens Ord – Svenskt ordpussel på 5 bokstäver och 6 försök. Alla spelare får samma ord varje dag!\n• Sudoku – Tydligt rutnät i Lätt, Medel eller Svår med anteckningsläge, ledtrådar och justerbar storlek.\n• Kustharpan – Lugnt skärgårdssvep med tydliga bojar och ångra-knapp.\n\nPERSONLIGA FAMILJEBILDER\n• Koppla egna delade Google Foto-album eller välj bilder från enheten.\n• Använd ett album som kortbaksidor och ett annat som lugnt bakgrundsbildspel och fotogalleri.\n• Njut av familjefoton när du klarar ett parti.\n\nBYGGD FÖR TYDLIGHET & TRYGGHET\n• Stora, lättlästa kort, knappar och hög kontrast.\n• Helt utan reklam, köp inuti appen eller krångliga konton.\n• Lugn informationsbanner med lokalt väder, dagens namnsdag, elpris och familjekalender."
+    },
+    "en": {
+      "short": "Ad-free Solitaire, Swedish Wordle & Sudoku – with your own family photos.",
+      "full": "Familjeharpan is a calm, high-contrast, 100% ad-free solitaire and puzzle collection designed to be welcoming and effortless for seniors and the whole family.\n\nINCLUDED GAMES\n• Klondike Solitaire (Harpan) with Draw 1 / Draw 3, unlimited undo, and auto-complete.\n• Spider Solitaire (1, 2, or 4 suits) & FreeCell.\n• Dagens Ord — daily Swedish 5-letter word puzzle.\n• Sudoku (Easy, Medium, Hard) with notes, hints, and zoom.\n• Kustharpan — calm archipelago minesweeper with undo.\n\nFAMILY PHOTOS & PRIVACY\n• Use shared Google Photos album links or device photos for custom card backs and a calm slideshow gallery.\n• Zero ads, zero in-app purchases, and zero tracking. All progress stays on-device."
+    }
+  },
+  "assets": {
+    "icon512": "https://oskbo.github.io/com.oskbo/assets/familjeharpan/icon.png",
+    "featureGraphic1024x500": "https://oskbo.github.io/com.oskbo/assets/familjeharpan/feature-graphic.png",
+    "phoneScreenshots1080x1920": [
+      "https://oskbo.github.io/com.oskbo/assets/familjeharpan/screenshot-1-home.png",
+      "https://oskbo.github.io/com.oskbo/assets/familjeharpan/screenshot-2-harpan.png",
+      "https://oskbo.github.io/com.oskbo/assets/familjeharpan/screenshot-3-dagens-ord.png",
+      "https://oskbo.github.io/com.oskbo/assets/familjeharpan/screenshot-4-photos.png"
+    ]
+  },
+  "dataSafety": {
+    "containsAds": false,
+    "inAppPurchases": false,
+    "collectsPersonalData": false,
+    "sharesDataWithThirdParties": false,
+    "storage": "On-device only"
+  }
+}

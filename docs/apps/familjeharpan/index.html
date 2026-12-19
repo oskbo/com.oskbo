@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Familjeharpan — Oskbo Apps</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="../../">oskbo.com</a>
+        <div class="nav-links">
+          <a href="../../privacy/familjeharpan.html">Integritetspolicy</a>
+          <a href="../../legal/">Juridik &amp; Licenser</a>
+          <a href="../../support/">Support</a>
+        </div>
+      </nav>
+      <div class="hero">
+        <h1>Familjeharpan</h1>
+        <p>Reklamfri patiens, Dagens Ord och Sudoku – med egna familjefoton på korten.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="app-card">
+          <img class="app-icon" src="../../assets/familjeharpan/icon.png" alt="Familjeharpan ikon">
+          <div>
+            <span class="pill">Kortspel &amp; Pussel · Gratis · Reklamfri</span>
+            <h2>Om Familjeharpan</h2>
+            <p>
+              Familjeharpan är en lugn, tydlig och helt reklamfri spelapp skapad för att vara enkel att använda för både seniorer och hela familjen.
+            </p>
+            <div class="version-bar" id="familjeharpan-version">
+              <span><strong>Version:</strong> v1.0.63 (bygge 63)</span>
+              <span><strong>Uppdaterad:</strong> 2026-12-19</span>
+              <span><strong>Plattform:</strong> Android 8.0+</span>
+              <span><strong>Status:</strong> Google Play (Beta)</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="../../privacy/familjeharpan.html">Integritetspolicy</a>
+              <a class="btn btn-outline" href="../../support/">Support &amp; Hjälp</a>
+              <a class="btn btn-outline" href="./store-listing.json">Store Metadata (JSON)</a>
+            </div>
+          </div>
+        </div>
+        <img class="feature-banner" src="../../assets/familjeharpan/feature-graphic.png" alt="Familjeharpan grafik">
+      </section>
+
+      <section class="card">
+        <h2>Spel &amp; Funktioner</h2>
+        <ul>
+          <li><strong>Harpan (Klondike)</strong> – Klassisk patiens med 1 eller 3 kort, svenska kortbeteckningar (Kn, D, K, E), obegränsad ångra och automatisk slutförning.</li>
+          <li><strong>Spindelharpan</strong> – Välj mellan 1, 2 eller 4 färger.</li>
+          <li><strong>Kungen (FreeCell)</strong> – Strategisk patiens med 4 fria rutor.</li>
+          <li><strong>Dagens Ord</strong> – Svenskt ordpussel på 5 bokstäver och 6 försök – samma ord för alla varje dag.</li>
+          <li><strong>Sudoku</strong> – Lätt, Medel och Svår med anteckningsläge, ledtrådar och zoom.</li>
+          <li><strong>Kustharpan</strong> – Lugnt skärgårdssvep med tydliga bojar och ångra-knapp.</li>
+          <li><strong>Familjefoton &amp; Kalender</strong> – Koppla delade Google Foto-album som kortbaksidor och bildspel, samt valfri familjekalender i informationsbannern.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Skärmbilder</h2>
+        <div class="screenshots-grid">
+          <a href="../../assets/familjeharpan/screenshot-1-home.png" target="_blank" rel="noopener">
+            <img src="../../assets/familjeharpan/screenshot-1-home.png" alt="Familjeharpan startsida">
+          </a>
+          <a href="../../assets/familjeharpan/screenshot-2-harpan.png" target="_blank" rel="noopener">
+            <img src="../../assets/familjeharpan/screenshot-2-harpan.png" alt="Harpan spelplan">
+          </a>
+          <a href="../../assets/familjeharpan/screenshot-3-dagens-ord.png" target="_blank" rel="noopener">
+            <img src="../../assets/familjeharpan/screenshot-3-dagens-ord.png" alt="Dagens Ord">
+          </a>
+          <a href="../../assets/familjeharpan/screenshot-4-photos.png" target="_blank" rel="noopener">
+            <img src="../../assets/familjeharpan/screenshot-4-photos.png" alt="Inställningar för Google Foto-album">
+          </a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Publika resurser &amp; App Store-underlag</h2>
+        <ul>
+          <li><a href="../../assets/familjeharpan/icon.png">App-ikon (512 × 512 PNG)</a></li>
+          <li><a href="../../assets/familjeharpan/feature-graphic.png">Feature Graphic (1024 × 500 PNG)</a></li>
+          <li><a href="./store-listing.json">Strukturerad butiksdata (store-listing.json)</a></li>
+          <li><a href="../../privacy/familjeharpan.html">Integritetspolicy</a> · <a href="../../legal/terms.html">Användarvillkor</a> · <a href="../../legal/">Licenser</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="../../">← Tillbaka till Oskbo Apps</a>
+    </footer>
+  </div>
+
+  <script>
+    fetch('../../releases/familjeharpan.json', { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var el = document.getElementById('familjeharpan-version');
+        if (!el) return;
+        el.textContent = '';
+        var items = [
+          ['Version: ', 'v' + data.versionName + ' (bygge ' + data.versionCode + ')'],
+          ['Uppdaterad: ', data.releasedAt],
+          ['Plattform: ', data.minAndroid],
+          ['Status: ', data.channel]
+        ];
+        items.forEach(function (pair) {
+          var span = document.createElement('span');
+          var strong = document.createElement('strong');
+          strong.textContent = pair[0];
+          span.appendChild(strong);
+          span.appendChild(document.createTextNode(pair[1]));
+          el.appendChild(span);
+        });
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>

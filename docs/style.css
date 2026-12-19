@@ -203,6 +203,20 @@ header.site-header {
   color: var(--text-primary);
 }
 
+.screenshots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.screenshots-grid img {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
 footer.site-footer {
   text-align: center;
   color: var(--text-secondary);

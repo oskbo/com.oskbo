@@ -1,0 +1,9 @@
+{
+  "app": "WestWake",
+  "packageId": "com.oskbo.westwake",
+  "versionName": "1.0.12",
+  "versionCode": 12,
+  "releasedAt": "2026-12-19",
+  "channel": "Google Play (Internal)",
+  "minAndroid": "Android 9.0+"
+}

@@ -52,6 +52,31 @@
       </section>
 
       <section class="card">
+        <span class="pill">Android</span>
+        <div class="app-card">
+          <img class="app-icon" src="./assets/westwake/icon.svg" alt="WestWake ikon">
+          <div>
+            <h2>WestWake</h2>
+            <p>
+              Pendlingsväckning för Västtrafik mellan Nösnäs och Göteborg (Nils Ericsonterminalen
+              &amp; Hjalmar Brantingsplatsen). Övervakar realtidsankomst och väcker dig i tid
+              med korta vibrationsstötar, stigande larmsignal och valfritt högtalarutrop.
+            </p>
+            <div class="version-bar" id="westwake-version">
+              <span><strong>Version:</strong> v1.0.12 (bygge 12)</span>
+              <span><strong>Uppdaterad:</strong> 2026-12-19</span>
+              <span><strong>Plattform:</strong> Android 9.0+</span>
+              <span><strong>Status:</strong> Google Play (Internal)</span>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="./privacy/westwake.html">Integritetspolicy</a>
+              <a class="btn btn-outline" href="./support/">Support &amp; Hjälp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
         <h2>Gemensamma dokument</h2>
         <p>Här finns policyer, villkor och licensinformation för alla publicerade appar under <strong>oskbo.com</strong>.</p>
         <div class="actions">
@@ -68,29 +93,34 @@
   </div>
 
   <script>
-    fetch('./releases/familjeharpan.json', { cache: 'no-store' })
-      .then(function (res) { return res.ok ? res.json() : null; })
-      .then(function (data) {
-        if (!data) return;
-        var el = document.getElementById('familjeharpan-version');
-        if (!el) return;
-        el.textContent = '';
-        var items = [
-          ['Version: ', 'v' + data.versionName + ' (bygge ' + data.versionCode + ')'],
-          ['Uppdaterad: ', data.releasedAt],
-          ['Plattform: ', data.minAndroid],
-          ['Status: ', data.channel]
-        ];
-        items.forEach(function (pair) {
-          var span = document.createElement('span');
-          var strong = document.createElement('strong');
-          strong.textContent = pair[0];
-          span.appendChild(strong);
-          span.appendChild(document.createTextNode(pair[1]));
-          el.appendChild(span);
-        });
-      })
-      .catch(function () {});
+    function bindReleaseCard(url, elementId) {
+      fetch(url, { cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data) return;
+          var el = document.getElementById(elementId);
+          if (!el) return;
+          el.textContent = '';
+          var items = [
+            ['Version: ', 'v' + data.versionName + ' (bygge ' + data.versionCode + ')'],
+            ['Uppdaterad: ', data.releasedAt],
+            ['Plattform: ', data.minAndroid],
+            ['Status: ', data.channel]
+          ];
+          items.forEach(function (pair) {
+            var span = document.createElement('span');
+            var strong = document.createElement('strong');
+            strong.textContent = pair[0];
+            span.appendChild(strong);
+            span.appendChild(document.createTextNode(pair[1]));
+            el.appendChild(span);
+          });
+        })
+        .catch(function () {});
+    }
+
+    bindReleaseCard('./releases/familjeharpan.json', 'familjeharpan-version');
+    bindReleaseCard('./releases/westwake.json', 'westwake-version');
   </script>
 </body>
 </html>
